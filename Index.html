@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<title>Happy Birthday Nabila</title>
+<meta name="description" content="A birthday page for Nabila.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --blush:      #f6e9e4;
+    --blush-deep: #e8c9c0;
+    --plum:       #5a3a44;
+    --plum-deep:  #3c232b;
+    --gold:       #b98b4e;
+    --cream:      #fdf9f4;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    font-family: 'Source Serif 4', serif;
+    background: var(--cream);
+    color: var(--plum-deep);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--cream);
+    border-bottom: 1px solid var(--blush-deep);
+    padding: 1.1rem 1.5rem;
+    text-align: center;
+  }
+  .topbar span{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: var(--plum);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    padding: 4rem 6vw;
+    background:
+      radial-gradient(circle at 15% 20%, var(--blush) 0%, transparent 45%),
+      radial-gradient(circle at 85% 80%, var(--blush-deep) 0%, transparent 50%),
+      var(--cream);
+    overflow: hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(circle, var(--gold) 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: 0.12;
+    pointer-events:none;
+  }
+  .hero-grid{
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .eyebrow{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 1.15rem;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.03em;
+  }
+  h1.title{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1.02;
+    color: var(--plum-deep);
+    margin-bottom: 1.6rem;
+  }
+  h1.title em{
+    font-style: italic;
+    color: var(--gold);
+  }
+  .message{
+    font-size: 1.08rem;
+    color: var(--plum);
+    max-width: 46ch;
+  }
+  .signoff{
+    margin-top: 1.6rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--gold);
+  }
+  .hero-photo{
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: 2px;
+  }
+  .hero-photo img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 0 30px 60px -20px rgba(60,35,43,0.35);
+  }
+  .hero-photo::after{
+    content:"";
+    position:absolute;
+    top: 18px; left: 18px;
+    width: 100%; height: 100%;
+    border: 1px solid var(--gold);
+    z-index: -1;
+  }
+
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-photo{ order: -1; max-width: 320px; margin: 0 auto; }
+    .hero{ padding: 3rem 6vw; min-height: auto; }
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery{
+    padding: 6rem 6vw;
+    background: var(--plum-deep);
+    color: var(--blush);
+    text-align: center;
+  }
+  .gallery h2{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 3rem;
+  }
+  .gallery-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .gallery-grid figure{
+    overflow: hidden;
+    border-radius: 2px;
+    aspect-ratio: 3/4;
+  }
+  .gallery-grid img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .gallery-grid figure:hover img{
+    transform: scale(1.06);
+  }
+  @media (max-width: 700px){
+    .gallery-grid{ grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding: 3rem 6vw;
+    text-align: center;
+    background: var(--cream);
+    color: var(--plum);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    .gallery-grid img{ transition: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar"><span>Happy Birthday Nabila</span></div>
+
+  <section class="hero" id="hero">
+    <div class="hero-grid">
+      <div>
+        <h1 class="title">Cheers to<br><em>Nabila!</em></h1>
+        <p class="message">
+        Uhm...I'm not really good with words but before ur Birthday ends, i just want to say Happy Birthday to my most beautiful, loving, gorgeous and caring person. May Allah bless you with many more years filled with happiness, good health, barakah, and endless success🤲✨. May He make all your dreams easy to achieve, grant you peace of mind, and surround you with people who genuinely love and support you. May you continue excelling in everything you do and always have reasons to smile🤍🌷.
+        </p>
+        <p class="message" style="margin-top:1rem;">
+          I'm thankful I found you. Stay exactly the way you are, because that's what makes you special —
+          but keep improving too, since there's always room for improvement ✨. Enjoy your day to the
+          fullest 🎂🎉🎈. You deserve all the love and happiness today and always.
+        </p>
+        <p class="signoff">— with love</p>
+      </div>
+      <div class="hero-photo">
+        <img src="Nabila1.JPG" alt="Birthday photo">
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <h2>Happy Birthday once again 🥰🤍🎊</h2>
+    <div class="gallery-grid">
+      <figure><img src="Nabila2.JPG" alt="Celebration photo 1"></figure>
+      <figure><img src="Nabila3.JPG" alt="Celebration photo 2"></figure>
+      <figure><img src="Nabila4.jpg" alt="Celebration photo 3"></figure>
+    </div>
+  </section>
+
+  <footer>
+    Sorry for the late wish 😅.
+  </footer>
+
+</body>
+</html>
+
